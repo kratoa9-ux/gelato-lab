@@ -1,0 +1,259 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Publicly non-sensitive Gelato Lab member preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "favoriteFlavourId": {
+          "type": "string",
+          "enum": [
+            "berry-rose",
+            "pistachio-cream",
+            "mango-passion",
+            "dark-choc-hazelnut",
+            "blueberry-lavender"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "favoriteFlavourId", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII record for the signed-in user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "TastingBoxItem": {
+      "title": "TastingBoxItem",
+      "description": "A gelato cup saved in the user's tasting box.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "flavourId": {
+          "type": "string",
+          "enum": [
+            "berry-rose",
+            "pistachio-cream",
+            "mango-passion",
+            "dark-choc-hazelnut",
+            "blueberry-lavender"
+          ]
+        },
+        "flavourLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "scoopsCount": {
+          "type": "integer"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "flavourId", "flavourLabel", "scoopsCount", "notes", "createdAt", "updatedAt"]
+    },
+    "TastingOrder": {
+      "title": "TastingOrder",
+      "description": "Submitted artisanal tasting box order.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemsSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "totalCups": {
+          "type": "integer"
+        },
+        "pickupNote": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 30,
+          "enum": ["Submitted", "Preparing", "Out for Delivery", "Delivered"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "itemsSummary", "totalCups", "pickupNote", "status", "createdAt", "updatedAt"]
+    },
+    "OrderStatusUpdate": {
+      "title": "OrderStatusUpdate",
+      "description": "Chronological fulfillment status update log entry for a tasting order.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemsSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 30,
+          "enum": ["Submitted", "Preparing", "Out for Delivery", "Delivered"]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "orderId", "itemsSummary", "status", "note", "createdAt"]
+    },
+    "ConciergeMessage": {
+      "title": "ConciergeMessage",
+      "description": "Saved multi-turn Gelato Concierge message.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["concierge", "fast", "search", "maps"]
+        },
+        "sourceUrls": {
+          "type": "array",
+          "maxLength": 8
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "userId", "role", "text", "mode", "sourceUrls", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User preferences without PII."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Owner-only PII record (email)."
+    },
+    "/users/{userId}/tastingBox/{itemId}": {
+      "schema": { "$ref": "#/entities/TastingBoxItem" },
+      "description": "Saved gelato tasting box items."
+    },
+    "/users/{userId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/TastingOrder" },
+      "description": "Submitted tasting box orders."
+    },
+    "/users/{userId}/orderStatusUpdates/{updateId}": {
+      "schema": { "$ref": "#/entities/OrderStatusUpdate" },
+      "description": "Fulfillment status update timeline entries for user orders."
+    },
+    "/users/{userId}/chatMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ConciergeMessage" },
+      "description": "Persisted multi-turn Gelato Concierge messages."
+    }
+  }
+}
